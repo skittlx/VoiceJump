@@ -1,32 +1,29 @@
 # VoiceJump
 
-VoiceJump is an accessibility-style experiment for Geometry Dash: detect a sound from the microphone and use it as a jump trigger where the platform allows game input.
+VoiceJump is an experimental Geometry Dash Geode mod intended to let microphone sound trigger a jump.
 
 ## Project status
 
 **Early development — not ready to install yet.**
 
-The repository is being organized around a shared sound-detection core and separate platform integrations.
-
-| Platform | Current feasibility |
-| --- | --- |
-| Windows / macOS / Linux | Possible through a desktop integration that can send game input, subject to the game's and operating system's rules. |
-| Android | May be possible with a compatible game/mod integration and microphone permission. |
-| iPhone / iOS | A normal App Store companion app cannot directly tap or control another app. iOS support for the App Store version of Geometry Dash is therefore not currently promised. |
-
-A shared codebase does not mean one identical plugin can run on every device. Each platform needs its own microphone and input integration.
-
-## Planned structure
-
+The repository now includes:
 - `core/` — portable sound-level detection logic.
-- `desktop/` — desktop microphone and game-input integration.
-- `android/` — Android-specific integration, if supported.
-- `ios/` — feasibility research only until a permitted integration exists.
-- `geode/` — Geode mod integration for supported platforms.
+- `geode/` — initial Geode mod scaffold targeting Geometry Dash 2.2091 and Geode v6.2.0.
 
-## Build the core
+The current Geode entry point only confirms that the mod loads. It does **not** yet request microphone access or trigger jumps. iOS microphone permission and audio capture inside the Geometry Dash process still need to be verified before those features can be implemented safely and reliably.
 
-The core is a small C++ library with no third-party dependencies:
+## Planned behavior
+
+- Detect sound locally from the microphone.
+- Trigger the Geometry Dash jump input when sound is detected.
+- Provide a sensitivity setting.
+- Target zero cooldown, while preventing one sustained sound from causing unintended repeated triggers.
+
+## Build notes
+
+The Geode project uses the standard Geode SDK CMake setup. Set the `GEODE_SDK` environment variable to your installed SDK directory, then build with the Geode CLI for the target platform.
+
+The portable core can also be built separately:
 
 ```sh
 cmake -S core -B build
@@ -35,15 +32,15 @@ cmake --build build
 
 ## Privacy
 
-Microphone access should be requested only when the feature is enabled. Audio should be processed locally; VoiceJump does not need to record or upload conversations.
+Microphone access should be requested only when VoiceJump is enabled. Audio should be processed locally; VoiceJump does not need to record or upload conversations.
 
 ## Roadmap
 
-1. Build and test the portable sound-level detector.
-2. Add a desktop microphone adapter and adjustable sensitivity.
-3. Connect detected sound events to a supported Geometry Dash input integration.
-4. Investigate Android support.
-5. Revisit iOS only if a permitted way to interact with the game becomes available.
+1. Verify the Geode scaffold builds for supported targets.
+2. Confirm whether iOS Geometry Dash can grant a Geode mod microphone access with an appropriate usage description.
+3. Add local microphone capture and sensitivity settings.
+4. Connect distinct sound events to the in-game jump action.
+5. Test on iOS before claiming device compatibility.
 
 ## License
 
