@@ -1,0 +1,14 @@
+{
+  "geode": "v6.2.0",
+  "gd": {
+    "ios": "2.2091",
+    "win": "2.2091",
+    "mac": "2.2091",
+    "android": "2.2091"
+  },
+  "id": "skittlx.voicejump",
+  "name": "VoiceJump",
+  "version": "v0.1.0",
+  "developer": "skittlx",
+  "description": "Experimental sound-triggered jump mod for Geometry Dash."
+}
