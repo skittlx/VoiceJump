@@ -1,0 +1,34 @@
+name: Build VoiceJump for iOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "core/**"
+      - "geode/**"
+      - ".github/workflows/ios-build.yml"
+
+jobs:
+  build-ios:
+    name: Build iOS Geode mod
+    runs-on: macos-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build VoiceJump
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          path: geode
+          target: iOS
+          combine: false
+
+      - name: Upload iOS build
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoiceJump-iOS
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error
