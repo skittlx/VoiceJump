@@ -1,0 +1,33 @@
+#pragma once
+
+#include <chrono>
+#include <cstddef>
+
+namespace voicejump {
+
+// Detects loud-enough microphone input. The platform layer is responsible for
+// obtaining samples and passing them here; this class never opens a microphone.
+class SoundDetector {
+public:
+    struct Settings {
+        float threshold = 0.08F; // RMS amplitude, expected range 0.0 to 1.0
+        std::chrono::milliseconds cooldown{250};
+    };
+
+    explicit SoundDetector(Settings settings = {});
+
+    // Returns true once when a sample block crosses the configured threshold
+    // and the cooldown has elapsed. Pass a monotonic timestamp from the caller.
+    bool process(const float* samples,
+                 std::size_t count,
+                 std::chrono::steady_clock::time_point now);
+
+    void reset();
+
+private:
+    Settings settings_;
+    std::chrono::steady_clock::time_point last_trigger_{};
+    bool has_triggered_ = false;
+};
+
+} // namespace voicejump
