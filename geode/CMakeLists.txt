@@ -17,7 +17,7 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 
 if ("${CMAKE_SYSTEM_NAME}" STREQUAL "iOS" OR IOS)
     enable_language(OBJCXX)
-    list(APPEND SOURCES src/ios_microphone_listener.mm)
+    list(APPEND SOURCES src/ios_microphone_listener.mm src/ios_game_input.mm)
 endif()
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
