@@ -30,6 +30,7 @@ private:
     Settings settings_;
     std::chrono::steady_clock::time_point last_trigger_{};
     bool has_triggered_ = false;
+    bool above_threshold_ = false;
 };
 
 } // namespace voicejump
