@@ -1,3 +1,5 @@
+#include <Geode/Geode.hpp>
+
 #import <AVFoundation/AVFoundation.h>
 #import <Foundation/Foundation.h>
 
