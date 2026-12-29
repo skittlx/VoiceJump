@@ -1,0 +1,32 @@
+name: Build VoiceJump for iOS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "geode/**"
+      - "core/**"
+      - ".github/workflows/build-ios.yml"
+
+jobs:
+  build-ios:
+    name: Build iOS Geode mod
+    runs-on: macos-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build VoiceJump
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          path: geode
+          target: iOS
+          sdk: given
+          combine: false
+
+      - name: Upload iOS build
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoiceJump-iOS
+          path: ${{ steps.build.outputs.build-output }}
