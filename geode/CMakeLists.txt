@@ -12,6 +12,12 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 project(VoiceJump VERSION 0.1.0 LANGUAGES CXX)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
+
+if ("${CMAKE_SYSTEM_NAME}" STREQUAL "iOS" OR IOS)
+    enable_language(OBJCXX)
+    list(APPEND SOURCES src/ios_microphone_listener.mm)
+endif()
+
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
 if (NOT DEFINED ENV{GEODE_SDK})
@@ -22,4 +28,9 @@ add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 add_subdirectory(../core ${CMAKE_CURRENT_BINARY_DIR}/voicejump-core)
 
 target_link_libraries(${PROJECT_NAME} voicejump_core)
+
+if ("${CMAKE_SYSTEM_NAME}" STREQUAL "iOS" OR IOS)
+    target_link_libraries(${PROJECT_NAME} "-framework AVFoundation" "-framework Foundation")
+endif()
+
 setup_geode_mod(${PROJECT_NAME})
