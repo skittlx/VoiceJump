@@ -29,9 +29,17 @@ bool SoundDetector::process(const float* samples,
     }
 
     const double rms = std::sqrt(sum_of_squares / count);
-    if (rms < settings_.threshold) {
+    if (rms <= settings_.threshold) {
+        above_threshold_ = false;
         return false;
     }
+
+    // Trigger only on a fresh transition from quiet to sound. This prevents
+    // sustained speech from generating a jump on every audio buffer.
+    if (above_threshold_) {
+        return false;
+    }
+    above_threshold_ = true;
 
     if (has_triggered_ && now - last_trigger_ < settings_.cooldown) {
         return false;
@@ -45,6 +53,7 @@ bool SoundDetector::process(const float* samples,
 void SoundDetector::reset() {
     last_trigger_ = {};
     has_triggered_ = false;
+    above_threshold_ = false;
 }
 
 } // namespace voicejump
