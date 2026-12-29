@@ -11,14 +11,15 @@ class SoundDetector {
 public:
     struct Settings {
         float threshold = 0.08F; // RMS amplitude, expected range 0.0 to 1.0
-        std::chrono::milliseconds cooldown{250};
+        std::chrono::milliseconds cooldown{0};
     };
 
     SoundDetector();
     explicit SoundDetector(Settings settings);
 
-    // Returns true once when a sample block crosses the configured threshold
-    // and the cooldown has elapsed. Pass a monotonic timestamp from the caller.
+    // Returns true once when audio rises above the configured threshold.
+    // A new trigger requires the level to fall back below threshold first.
+    // Pass a monotonic timestamp from the caller for optional cooldown handling.
     bool process(const float* samples,
                  std::size_t count,
                  std::chrono::steady_clock::time_point now);
