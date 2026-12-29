@@ -14,7 +14,8 @@ public:
         std::chrono::milliseconds cooldown{250};
     };
 
-    explicit SoundDetector(Settings settings = {});
+    SoundDetector();
+    explicit SoundDetector(Settings settings);
 
     // Returns true once when a sample block crosses the configured threshold
     // and the cooldown has elapsed. Pass a monotonic timestamp from the caller.
