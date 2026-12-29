@@ -5,6 +5,8 @@
 
 namespace voicejump {
 
+SoundDetector::SoundDetector() : SoundDetector(Settings{}) {}
+
 SoundDetector::SoundDetector(Settings settings) : settings_(settings) {
     settings_.threshold = std::clamp(settings_.threshold, 0.0F, 1.0F);
     if (settings_.cooldown.count() < 0) {
